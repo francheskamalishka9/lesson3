@@ -9,12 +9,11 @@ body{
 background-color: #C98A40;
 
 }
-.logo{font-family: 'Sen', sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 24px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+.logo{
+    max-width: 252px;
+    max-height: 68px;
+    position: absolute;
+    top: 26px;
     
 }
 .services, footer {

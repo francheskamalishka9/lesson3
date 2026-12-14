@@ -17,7 +17,6 @@
         <section class="hero">
             <div class=" hero__inner">
                 <ul src="./img/logo1.png" class="logo"></ul>
-             <p class="hero__logo">Peachy Pup<br />Bakery</p>
             <h1 class="hero__title">Tasty pastries</h1>
             <p class="hero__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the</p>
         <button class="button" type="button">SEE MORE</button>
@@ -30,41 +29,74 @@
         </a>
         </div>
         </section>
-        <section class="work">
-        <div class="work__strip">
-            <!--прозрачная--> 
+        <!-- ===== HOW WE WORK ===== -->
+    <section class="work">
+      <!-- Полоса наложения: уезжает наверх на --overlap.
+           Фона у неё НЕТ — поэтому справа от белого блока
+           просвечивает герой, как в макете. -->
+      <div class="work__strip">
         <div class="work__strip-pattern">
-            <!--белая, 450px, с паттерном-->
-            <ul src="./img/facebook.png" class="social-icon" alt="Social Media Icon">
-            <ul src="./img/instagram.png" class="social-icon" alt="Social Media Icon">
-            <ul src="./img/twitter.png" class="social-icon" alt="Social Media Icon">
+          <ul class="work__social">
+            <li>
+              <a class="work__social-link" href="#" aria-label="Facebook">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-facebook" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="work__social-link" href="#" aria-label="Instagram">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-facebook" />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a class="work__social-link" href="#" aria-label="Twitter">
+                <svg class="icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-facebook" />
+                </svg>
+              </a>
+            </li>
+          </ul>
         </div>
-            <p class="work__phone">Telephone: +380 000 00 00</p>
-        </div>
-        
-         <div class="work-left">
-             <p class="work_text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the</p>
-         </div>
+        <p class="work__phone">
+          <span class="work__phone-label">Telephone:</span>
+          <a href="tel:+380000000000">+380 000 00 00</a>
+        </p>
+      </div>
+
+        <!-- Основная часть: оранжевая, с паттерн-колонкой на ::before -->
+      <div class="work__body">
+        <div class="work__top">
+          <div class="work__intro">
+            <p>
+              Lorem Ipsum is simply dummy text of the printing and typesetting
+              industry. Lorem Ipsum has been the industry's standard dummy text
+              ever since the
+            </p>
+          </div>
+         
          <div class="work-right">
             <h2 class="work-name">How we work</h2>
          </div>
-         <div class="work_foto">
-         <a href="index.html">
-            <img src="./img/work1.png" class="work_foto-img" alt="How We Work">
-            <img src="./img/work2.png" class="work_foto-img" alt="How We Work">
-            <img src="./img/work3.png" class="work_foto-img" alt="How We Work">
-            <img src="./img/work4.png" class="work_foto-img" alt="How We Work">
-         </a>
-         </div>
+        </div>
+        <!-- TODO: вставить внутрь <li> реальные <img> -->
+         <ul class="work_foto">
+            <li><img src="./img/work1.png" class="work_foto-img" alt="How We Work"></li>
+            <li><img src="./img/work2.png" class="work_foto-img" alt="How We Work"></li>
+            <li><img src="./img/work3.png" class="work_foto-img" alt="How We Work"></li>
+            <li><img src="./img/work4.png" class="work_foto-img" alt="How We Work"></li>
+         </ul>
          <div class="work-bth">
-         <a href="contact.html" class="btn">Contact us</a>
+         <button class="btn" type="button">Contact us</button>
          </div>
         </section>
         <section class="about">
             <div class="about-left">
              <h2 class="about_name">About us</h2>
              <p class="about_text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-             <a href="contact.html" class="btn">Contact us</a>
+             <button class="btn" type="button">Contact us</button>
             </div>
             <div class="about-right">
              <a href="index.html" class="about_foto">
