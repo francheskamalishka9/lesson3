@@ -10,43 +10,73 @@ background-color: #C98A40;
 
 }
 .logo{
-    max-width: 252px;
-    max-height: 68px;
-    position: absolute;
-    top: 26px;
+  max-width: 252px;
+  max-height: 68px;
+  position: absolute;
+  top: 26px;
     
 }
 .services, footer {
-    background-color: #FFFFFF;
+  background-color: #FFFFFF;
 }
 h1, h2 {
-    font-family: 'Sen', sans-serif;
-    font-weight: 900;
+  font-family: 'Sen', sans-serif;
+  font-weight: 900;
 }
 h1{
-    color: #FFFFFF;
-    max-width: 621px;
-    max-height: 89px;
-    font-size: 74px;
-    line-height: 100%;
+  color: #FFFFFF;
+  font-family: 'Sen', sans-serif;
+  font-weight: 800;
+  font-size: 74px;
+  line-height: 100%;
     
 }
 h2{
-    font-size: 144px;
+  font-size: 144px;
 }
 p{
-   font-family: 'Poppins', sans-serif;
-   font-weight: 600; 
-   font-size: 18px;
-   line-height: 26px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600; 
+  font-size: 18px;
+  line-height: 26px;
+  color: #FFFFFF;
 }
+/* ==========================================================================
+   TOKENS  (значения сняты с макета, кадр 1920px)
+   ========================================================================== */
+:root {
+  --color-orange: #C98A40;
+  --color-white: #FFFFFF;
+  --color-text: #333333;
+  --color-accent: #FBDA10;
+
+  /* Контентный контейнер: 1220px по центру => боковой отступ 350px на 1920 */
+  --container: 1220px;
+  --gutter: max(24px, calc((100vw - var(--container)) / 2));
+
+  /* Паттерн-панель: 690px (правая у героя, левая у .work) */
+  --pattern-w: 690px;
+
+  /* Белый блок наложения внутри зоны overlap — он УЖЕ колонки: 450px */
+  --strip-w: 450px;
+
+  /* Высота зоны наложения: насколько .work заезжает на .hero */
+  --overlap: 200px;
+
+  --hero-h: 860px;
+
+  /* Паттерн рисуем в натуральную величину и тайлим.
+     cover растягивал SVG 689x840 на всю панель и увеличивал его в разы. */
+  --pattern-img: url("./img/wite2.png");
+  --pattern-size: 689px 840px;
+}
+
 .hero {
   position: relative;
   height: var(--hero-h);
-  background: var(--color-orange);
-  color: var(--color-white);
+  background: var(--color #C98A40);
+  color: var(--color #FFFFFF); 
 }
-
 /* Паттерн-панель справа, ширина 690px */
 .hero::after {
   content: "";
@@ -60,94 +90,81 @@ p{
   z-index: 0;
 }
 
+
 .hero__inner {
   position: relative;
   z-index: 1;
   padding: 45px var(--gutter) 0;
 }
-
-.hero__logo {
-  font-family: "Sen", sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 1.3;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  margin-bottom: 200px;
+.logo{ 
+  max-width: 252px;
+  max-height: 68px;
+  position: absolute;
+  top: 26px;
 }
-
+.hero__title {
+  max-width: 621px;
+  max-height: 89px;
+  margin-top: 194px;
+}
 .hero__text {
-  max-width: 580px;
-  font-weight: 600;
-  margin: 26px 0 32px;
+  max-width: 552px;
+  max-height: 78px;
+  margin: 24px;
 }
 
 .button,.btn{
-    background-color: #FBDA10;
-    color: #333333;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 900;
-    font-size: 18px;
-    line-height: 24px;
-    justify-content: center;
-    text-decoration: none;
-    border-radius: 30px;
+  background-color: #FBDA10;
+  color: #333333;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 24px;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 30px;
 }
 .button:hover,.btn:hover{
-    background-color: #333333;
-    color: #FBDA10;
+  background-color: #333333;
+  color: #FBDA10;
 }   
 .button{
-    height: 60px;
-    padding: 18px 53px;
+  height: 60px;
+  padding: 18px 53px;
 }
 .btn{
-    height: 60px;
-    padding: 18px 38px;
-    margin-bottom: 50px;
-}
-.hero-left{
-    max-width: 621px;
-    max-height: 275px;
-    position: absolute;
-    justify-content:left;
-    margin-top: 194px;
+  height: 60px;
+  padding: 18px 38px;
+  margin-bottom: 50px;
 }
 .hero-right{
-    max-width:689px ;
-    position: relative;
-    background-color: #FFFFFF;
-    background-image: url(./img/wite2.png);
+  max-width:689px ;
+  position: relative;
+  background-color: #FFFFFF;
+  background-image: url(./img/wite2.png);
 }
 .hero-pink{
-    max-width: 188px ;
-    max-height: 188px ;
-    position: absolute;
-    bottom: 50px;
-    left: -94px;
+  max-width: 188px ;
+  max-height: 188px ;
+  position: absolute;
+  top: 600px;
+  right: 600px;
+
+  
 }
 .hero-bun{
-    max-width:666px ;
-    max-height: 413px;
-    position: relative;
-    margin-bottom: 301px ;
-    margin-left: -250px;
+  max-width:666px ;
+  max-height: 413px;
+  position: relative;
+  left: 1000px;
+  bottom: 650px;
 }
 .hero-tx{
-    max-width:482px ;
-    max-height:385px ;
-    position: relative;
-    bottom: -230px;
-    left: -120px;
-    
-}
-.hero-left-text{
-    color: #FFFFFF;
-    max-width: 552px;
-    max-height: 78px;
-    margin-right: 69px;
-    margin-top: 24px;
-    margin-bottom: 24px;
+  max-width:482px ;
+  max-height:385px ;
+  position: relative;
+  top: -350px;
+  left: 1200px;
 }
 
 h6{
@@ -167,8 +184,8 @@ h5{
     text-decoration: none;
 }
 .social-icon{
-        max-width:24px ;
-        max-height: 24px;
+  max-width:24px ;
+  max-height: 24px;
 }
 .work__strip{
     display: flex;
@@ -176,8 +193,8 @@ h5{
     /*прижимаем содержимое к низу полосы*/
     background: none;
     .work__strip-pattern{
-        max-width: 30%;
-        background: #FFFFFF;
+     max-width: 30%;
+     background: #FFFFFF;
     }
     .work__phone{
         max-width: 70%;
@@ -538,35 +555,6 @@ footer{
 
 
 }
-/* ==========================================================================
-   TOKENS  (значения сняты с макета, кадр 1920px)
-   ========================================================================== */
-:root {
-  --color-orange: #c98a40;
-  --color-white: #fff;
-  --color-text: #3a3a3a;
-  --color-accent: #fdc300;
-
-  /* Контентный контейнер: 1220px по центру => боковой отступ 350px на 1920 */
-  --container: 1220px;
-  --gutter: max(24px, calc((100vw - var(--container)) / 2));
-
-  /* Паттерн-панель: 690px (правая у героя, левая у .work) */
-  --pattern-w: 690px;
-
-  /* Белый блок наложения внутри зоны overlap — он УЖЕ колонки: 450px */
-  --strip-w: 450px;
-
-  /* Высота зоны наложения: насколько .work заезжает на .hero */
-  --overlap: 200px;
-
-  --hero-h: 860px;
-
-  /* Паттерн рисуем в натуральную величину и тайлим.
-     cover растягивал SVG 689x840 на всю панель и увеличивал его в разы. */
-  --pattern-img: url("./img/patter.svg");
-  --pattern-size: 689px 840px;
-}
 
 /* ==========================================================================
    RESET
@@ -643,51 +631,7 @@ h2 {
   background: var(--color-accent);
   border-radius: 999px;
   cursor: pointer;
-}
-
-/* ==========================================================================
-   HERO  (заглушка — подставь свою разметку)
-   ========================================================================== */
-.hero {
-  position: relative;
-  height: var(--hero-h);
-  background: var(--color-orange);
-  color: var(--color-white);
-}
-
-/* Паттерн-панель справа, ширина 690px */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: var(--pattern-w);
-  background-color: var(--color-white);
-  background-image: var(--pattern-img);
-  background-size: var(--pattern-size);
-  background-repeat: repeat;
-  z-index: 0;
-}
-
-.hero__inner {
-  position: relative;
-  z-index: 1;
-  padding: 45px var(--gutter) 0;
-}
-
-.hero__logo {
-  font-family: "Sen", sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  line-height: 1.3;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  margin-bottom: 200px;
-}
-
-.hero__text {
-  max-width: 580px;
-  font-weight: 600;
-  margin: 26px 0 32px;
+  transition: 0.3s;
 }
 
 /* ==========================================================================
