@@ -110,7 +110,8 @@ p{
 .hero__text {
   max-width: 552px;
   max-height: 78px;
-  margin: 24px;
+  color: #FFFFFF;
+  margin-top: 24px;
 }
 
 .button,.btn{
