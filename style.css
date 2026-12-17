@@ -34,6 +34,13 @@ h1{
 h2{
   font-size: 144px;
 }
+h4{
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 24px;
+  color: #584125;
+}
 p{
   font-family: 'Poppins', sans-serif;
   font-weight: 600; 
@@ -546,10 +553,25 @@ h5{
 .testymonials_card-item{
     background-color: #FFFFFF;
     width: 512px;
-    height: 192px;
+    height: 100%;
     border-radius: 30px;
     padding: 20px 50px;
     gap: 10px;
+}
+.testymonials_card-item h4{
+    padding: 20px 0 0;
+}
+.testymonials_card-item p{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px; 
+    padding: 10px 0 10px 0;
+} 
+.stars{
+    max-width: 18px;
+    max-height: 18px;
+    display: inline-block;
 }
 .testymonials{
     text-align: center;
