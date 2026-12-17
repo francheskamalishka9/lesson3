@@ -445,6 +445,8 @@ footer{
     margin-bottom: 50px;
 }
 .contakt_form{
+  max-width: 374px;
+  max-height: 266px;
   display: flex;
   flex-direction: column;
   justify-content: left;
