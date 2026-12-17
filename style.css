@@ -445,73 +445,39 @@ footer{
     margin-bottom: 50px;
 }
 .contakt_form{
-    max-width: 374px ;
-    max-height: 266px;
-    display: flex;
-    flex-direction: column;
-    justify-content: left;
-    gap: 14px;
-    margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: left;
+  gap: 14px;
+  margin-bottom: 50px;
 }
-.contakt_form-name{
-    max-width: 374px;
-    max-height: 56px;
-    color: #333333;
-    font-family:'Poppins',sans-serif;
-    font-size: 500;
-    size: 14px;
-    font-weight: 78px;
-    background-color:#FFD39F;
-    border:none;
-    border-radius: 61px;
-    padding-right:  272px;
-    padding-left: 24px;
-    padding-top: 18px;
-    padding-bottom: 18px;
-}
-.contakt_form-email{
-    max-width: 374px;
-    max-height: 56px;
-    color: #333333;
-    font-family:'Poppins',sans-serif ;
-    font-size: 500;
-    size: 14px;
-    background-color:#FFD39F;
-    border:none;
-    border-radius: 61px;
-    padding-right:  250px;
-    padding-left: 24px;
-    padding-top: 18px;
-    padding-bottom: 18px;
-}
-.contakt_form-message{
-    max-width: 374px;
-    max-height: 56px;
-    color: #333333;
-    font-family:'Poppins',sans-serif ;
-    font-size: 500;
-    size: 14px;
-    background-color:#FFD39F;
-    border:none;
-    border-radius: 61px;
-    padding-right:  286px;
-    padding-left: 24px;
-    padding-top: 18px;
-    padding-bottom: 18px;
+.contakt_form-name, .contakt_form-email, .contakt_form-message{
+  max-width: 374px;
+  max-height: 56px;
+  color: #333333;
+  font-family:'Poppins',sans-serif ;
+  font-size: 500;
+  size: 14px;
+  background-color:#FFD39F;
+  justify-content: left;
+  border:none;
+  border-radius: 61px;
+  padding-top: 18px;
+  padding-bottom: 18px;
 }
 .contakt_form-button{
-    max-width: 168px;
-    max-height: 56px;
-    color: #584125;
-    font-family:'Poppins',sans-serif ;
-    font-size: 700;
-    size: 14px;
-    line-height: 20px;
-    background: #FFFFFF;
-    border-color:#C98A40;
-    border-style: 3px;
-    border-radius: 61px;
-    padding: 18px 31px;
+  max-width: 168px;
+  max-height: 56px;
+  color: #584125;
+  font-family:'Poppins',sans-serif ;
+  font-size: 700;
+  size: 14px;
+  line-height: 20px;
+  background: #FFFFFF;
+  border-color:#C98A40;
+  border-style: 3px;
+  border-radius: 61px;
+  padding: 18px 31px;
 }
 .contakt_us{
     max-width: 313px ;
