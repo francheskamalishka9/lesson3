@@ -57,7 +57,7 @@ p{
   --color-accent: #FBDA10;
 
   /* Контентный контейнер: 1220px по центру => боковой отступ 350px на 1920 */
-  --container: 1220px;
+  --container: 1200px;
   --gutter: max(24px, calc((100vw - var(--container)) / 2));
 
   /* Паттерн-панель: 690px (правая у героя, левая у .work) */
