@@ -81,6 +81,371 @@ h2 { font-size: clamp(56px, 7.5vw, 144px); line-height: 1; }
 h4 { font-family: "Poppins", sans-serif; font-weight: 900; font-size: 16px; line-height: 24px; color: #584125; }
 h5 { font-family: "Poppins", sans-serif; font-weight: 500; font-size: 14px; color: var(--color-text); }
 p  { font-family: "Poppins", sans-serif; font-weight: 600; font-size: 18px; line-height: 26px; }
+/* ==========================================================================
+   CONTAINER — головна вимога: контент не ширший за 1200px і стоїть по центру
+   ========================================================================== */
+.container {
+  /* min() бере менше з двох: поки екран широкий — рівно 1200px,
+     коли вужчий — вся ширина мінус 20px "повітря" з кожного боку. */
+  width: min(100% - 40px, var(--container));
+  margin-inline: auto; /* ліво/право = auto => центрування */
+}
+/* ==========================================================================
+   BUTTONS — одне описання на всі кнопки сайту
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  font-family: "Poppins", sans-serif;
+  font-weight: 900;
+  font-size: 15px;
+  line-height: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 18px 38px;
+  color: var(--color-text);
+  background: var(--color-accent);
+  border-radius: 999px; /* будь-яке велике число = ідеальна «пігулка» */
+  transition: 0.3s;
+}
+.btn--lg { padding: 18px 53px; } /* SEE MORE у hero трохи ширша */
+.btn:hover,
+.btn:focus-visible {
+  background: var(--color-text);
+  color: var(--color-accent);
+}
+/* ==========================================================================
+   HERO — секція 1 з макета
+   --------------------------------------------------------------------------
+   Шари знизу вгору:
+     1) фон секції        — помаранчевий
+     2) .hero::after      — біла панель з патерном праворуч (36%)
+     3) .hero__decor      — булочки / напис / бейдж Quality
+     4) .hero__inner      — текст у контейнері 1200px
+   ========================================================================== */
+.hero {
+  position: relative; /* точка відліку для ::after і для .hero__decor */
+  min-height: var(--hero-h);
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+/* Біла панель з патерном, притиснута до правого краю екрана */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto; /* top:0 right:0 bottom:0 left:auto */
+  width: var(--pattern-w);
+  background-color: var(--color-white);
+  background-image: var(--pattern-img);
+  background-size: var(--pattern-size);
+  background-repeat: repeat;
+  z-index: 0;
+}
+/* Окремий шар під декор: над патерном, але під текстом */
+.hero__decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none; /* картинки-прикраси не перехоплюють кліки по кнопці */
+  overflow: hidden;     /* декор не вилазить за межі секції */
+}
+
+/* Кручений напис «Lorem ipsum dolor sit amet» */
+.hero__decor-text {
+  position: absolute;
+  top: 12px;
+  left: 56%;
+  width: min(482px, 26vw); /* min() = «не більше ніж», береться менше зі значень */
+}
+
+/* Стопка булочок лежить на межі помаранчевого й патерну */
+.hero__decor-bun {
+  position: absolute;
+  top: 100px;
+  right: 14%;
+  width: min(666px, 36vw);
+}
+/* Круглий бейдж Quality стоїть рівно на лівій межі білої панелі */
+.hero__decor-badge {
+  position: absolute;
+  bottom: 46px;
+  left: calc(100% - var(--pattern-w)); /* ліва межа панелі */
+  transform: translateX(-50%);         /* зсув на пів себе => рівно по центру межі */
+  width: min(188px, 9.8vw);
+}
+
+/* Текстова частина hero */
+.hero__inner {
+  position: relative;
+  z-index: 2; /* найвищий шар — текст завжди зверху й читається */
+  padding-top: 45px;
+  /* знизу лишаємо місце під смугу накладання, щоб вона не з'їла кнопку */
+  padding-bottom: calc(var(--overlap) + 30px);
+}
+.hero__logo { display: inline-block; }
+.hero__logo img { width: 252px; }
+
+.hero__title { max-width: 621px; margin-top: 120px; }
+.hero__text  { max-width: 552px; margin: 24px 0 36px; color: var(--color-white); }
+/* ==========================================================================
+   WORK — «How we work»
+   --------------------------------------------------------------------------
+   Два блоки:
+     .work__strip — СМУГА НАКЛАДАННЯ (соцмережі + телефон),
+                    заїжджає на hero через відʼємний margin-top.
+     .work__body  — помаранчева частина з патерн-колонкою на ::before.
+   ========================================================================== */
+.work {
+  position: relative;
+  z-index: 1; /* кладемо всю секцію ПОВЕРХ hero — без цього накладання не видно */
+}
+
+/* --- смуга накладання (перехід hero -> work) --- */
+.work__strip {
+  display: flex;
+  align-items: flex-end; /* телефон притиснутий до низу смуги */
+  height: var(--overlap);
+  /* Єдиний відʼємний відступ у файлі: саме він «насуває» смугу на hero */
+  margin-top: calc(-1 * var(--overlap));
+  /* ВАЖЛИВО: власного фону немає -> праворуч від білого блоку просвічує hero */
+  background: none;
+}
+/* Білий блок з патерном усередині смуги */
+.work__strip-pattern {
+  flex: none;            /* не стискається, тримає рівно --strip-w */
+  width: var(--strip-w);
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* іконки притиснуті до правого краю блоку */
+  padding-right: 40px;
+
+  background-color: var(--color-white);
+  background-image: var(--pattern-img);
+  background-position: left top;
+  background-size: var(--pattern-size);
+  background-repeat: repeat;
+}
+
+.work__social {
+  display: flex;
+  flex-direction: column; /* іконки стовпчиком, як у макеті */
+  gap: 12px;
+}
+.work__social-link:hover,
+.work__social-link:focus-visible { opacity: 0.7; }
+
+.icon { width: 24px; height: 24px; }
+/* Телефон — на помаранчевому hero, праворуч від білого блоку */
+.work__phone {
+  padding: 0 0 38px 24px; /* 24px — відступ від білого блоку */
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-white);
+}
+.work__phone-label { font-weight: 700; margin-right: 18px; }
+
+/* --- основна частина секції --- */
+.work__body {
+  position: relative;
+  background: var(--color-orange);
+}
+/* Патерн-колонка 36% на всю висоту блоку */
+.work__body::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0; /* top:0 right:auto bottom:0 left:0 */
+  width: var(--pattern-w);
+  background-color: var(--color-white);
+  background-image: var(--pattern-img);
+  /* Зсуваємо фон угору на висоту накладання, щоб узор продовжив смугу вище БЕЗ шва */
+  background-position: left calc(-1 * var(--overlap));
+  background-size: var(--pattern-size);
+  background-repeat: repeat;
+}
+
+/* увесь  контент має лежати над патерном */
+.work__body > * { position: relative; }
+
+.work__top { display: flex; }
+
+/* Текст lorem лежить на білій патерн-колонці, притиснутий до її правого краю */
+.work__intro {
+  flex: none;
+  width: var(--pattern-w); /* така сама ширина, як у патерн-колонки */
+}
+.work__intro p {
+  max-width: 250px;
+  margin: 28px 30px 0 auto; /* left:auto => притискаємо текст вправо */
+  font-weight: 500;
+  color: var(--color-text);
+}
+.work__main {
+  flex: 1;
+  min-width: 0; /* дозволяє flex-елементу стискатись, інакше текст ламає лейаут */
+  padding: 40px var(--gutter) 60px 0;
+  color: var(--color-white);
+  text-align: right; /* у макеті заголовок притиснутий до правого краю контейнера */
+}
+
+/* Галерея заїжджає на патерн-колонку, тому вона на всю ширину секції */
+.work__gallery {
+  display: flex;
+  gap: 16px;
+  padding: 0 var(--gutter);
+}
+.work__gallery li { flex: 1; min-width: 0; } /* 4 рівні колонки */
+.work__gallery-item {
+  width: 100%;
+  aspect-ratio: 275 / 305; /* пропорція картки з макета */
+  object-fit: cover;       /* картинка заповнює картку без спотворень */
+  border-radius: 10px;
+}
+
+.work__cta {
+  padding: 46px var(--gutter) 90px;
+  text-align: center;
+}
+/* ==========================================================================
+   SERVICES / TESTYMONIALS / FOOTER — ці секції ще без контейнера
+   ========================================================================== */
+.services,
+footer { background: var(--color-white); }
+
+/* ==========================================================================
+   ABOUT US
+   --------------------------------------------------------------------------
+   Схема така сама, як у hero:
+     .about::after  — біла панель праворуч на всю ширину екрана (36%)
+     .about__inner  — .container, контент рівно 1200px по центру
+     .about__photo  — фото заїжджає на білу панель, бо лежить у контейнері
+                      ПОВЕРХ панелі (z-index на .about__inner)
+   ========================================================================== */
+.about {
+  position: relative; /* точка відліку для ::after */
+  background: var(--color-orange);
+  padding: 48px 0 60px;
+}
+
+/* Біла панель праворуч. Ширина та сама, що й патерн-панель у hero,
+   щоб вертикальна межа йшла по всьому сайту однаково. */
+.about::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto; /* top:0 right:0 bottom:0 left:auto */
+  width: var(--pattern-w);
+  background: var(--color-white);
+  z-index: 0;
+}
+.about__inner {
+  position: relative;
+  z-index: 1; /* контент і фото — над білою панеллю */
+  display: flex;
+  align-items: flex-start;    /* обидві колонки починаються зверху */
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.about__content {
+  max-width: 508px; /* ширина текстової колонки з макета */
+  color: var(--color-white);
+}
+.about__title { margin-bottom: 30px; }
+.about__text {
+  margin-bottom: 40px;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.about__photo {
+  flex: none;              /* не стискається */
+  width: min(642px, 33.4vw); /* 642px у кадрі 1920 ≈ 33.4vw => на 1440 буде 481px */
+  aspect-ratio: 642 / 740;      /* рамка фото з макета */
+  object-fit: cover;            /* фото заповнює рамку без спотворень */
+  object-position: center bottom; /* обрізаємо зверху: внизу має бути видно хліб */
+  border-radius: 10px;
+}
+.service_name{
+    color:#C98A40 ;
+    margin: 58px auto;
+    max-width: 710px ;
+}
+
+.service_card{
+    display: flex;
+    width:content;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+.service_card-item{
+    background-color: #FFFFFF;
+    background-image: url("./img/service1.png") no-repeat, url("./img/service2.png") no-repeat, url("./img/service3.png") no-repeat;
+    width: 385px;
+    height: 504px;
+    border-radius: 30px;
+    border: 1px solid #FFD8AB;
+}
+.service_card-img{
+    width: 385px;
+    height: 290px;
+    border-radius: 30px 30px 0px 0px;
+}
+.service_card-item-banner{
+    font-family:'Poppins', sans-serif;
+    font-weight:900px;
+    font-size:16px;
+    line-height: 24px;
+    padding: 0 30px 0 30px;
+}
+.service_card-item-text{
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;  
+    padding: 30px 14px 30px 26px; 
+
+
+}
+.service-btn{
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+.service-btn .btn{
+    margin-bottom: 50px;
+}
+.testymonials{
+    background-image: url(./img/brun.png);
+    align-items: center;
+}
+.testymonials_name{
+    color: #FFFFFF;
+    margin: 86px auto ;
+    max-width: 1141px;
+}
+.testymonials_card{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 50px;
+    width: 1074px;
+    max-width: calc(100% - 100px);
+    margin: 0 auto 50px;
+}
+.testymonials_card-item{
+    background-color: #FFFFFF;
+    width: 512px;
+    height: 100%;
+    border-radius: 30px;
+    padding: 20px 50px;
+    gap: 10px;
+}
+.testymonials_card-item h4{
+    padding: 20px 0 0;
+}
 
 .logo{
   max-width: 252px;
