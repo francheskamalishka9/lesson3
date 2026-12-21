@@ -14,29 +14,44 @@
 </head>
 <body>
          <main>
+            <!-- ========================================================
+             HERO (секція 1 з макета)
+             .hero      — на всю ширину екрана (фон, патерн, декор).
+             .container — обмежує ТЕКСТ до 1200px і центрує його.
+             ======================================================== -->
         <section class="hero">
-            <div class=" hero__inner">
-                <img src="./img/brand.svg" class="logo" alt="Brand Logo">
+            <!-- Текстова частина: сидить у контейнері 1200px -->
+            <div class=" container hero__inner">
+                <a class="hero__logo" href="#">
+                    <img src="./img/brand.svg" alt="Peachy Pup Bakery">
+                </a>
             <h1 class="hero__title">Tasty pastries</h1>
             <p class="hero__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the</p>
-        <button class="button" type="button">SEE MORE</button>
-        
-            <img src="./img/text.png" class="hero-tx" alt="Hero Image">
-            <img src="./img/pink.png" class="hero-pink" alt="Hero Image">
-            <img src="./img/bun.png" class="hero-bun" alt="Hero Image">
-        
+        <button class="btn btn--lg" type="button">See more</button>
+            </div>
+        <!-- Декор: окремий шар поверх фону, але ПОЗА контейнером,
+                 бо булочки/бейдж у макеті виходять за межі 1200px.
+                 aria-hidden — це картинки-прикраси, скрінрідеру вони не потрібні. -->
+        <div class="hero__decor" aria-hidden="true">        
+            <img class="hero__decor-text"  src="./img/text.png" alt="">
+            <img class="hero__decor-bun"   src="./img/bun.png"  alt="">
+            <img class="hero__decor-badge" src="./img/pink.png" alt="">
         </div>
         </section>
         <!-- ===== HOW WE WORK ===== -->
     <section class="work">
-      <!-- Полоса наложения: уезжает наверх на --overlap.
-           Фона у неё НЕТ — поэтому справа от белого блока
-           просвечивает герой, как в макете. -->
+      <!-- ЗОНА НАКЛАДАННЯ (перехід hero -> work).
+           Смуга піднімається вгору на --overlap через від'ємний margin-top,
+           тому вона ЛЯГАЄ ЗВЕРХУ на hero (за це відповідає z-index у .work).
+           Власного фону в смуги НЕМАЄ — тому праворуч від білого блоку
+           просвічує помаранчевий hero, як у макеті. -->
       <div class="work__strip">
+        <!-- Білий блок з патерном: він вужчий за колонку нижче (23.5% проти 36%) -->
         <div class="work__strip-pattern">
           <ul class="work__social">
             <li>
               <a class="work__social-link" href="#" aria-label="Facebook">
+                <img class="icon" src="./img/facebook.svg" alt="">
                 <svg class="icon" aria-hidden="true" focusable="false">
                   <use href="#icon-facebook" />
                 </svg>
@@ -45,6 +60,7 @@
             </li>
             <li>
               <a class="work__social-link" href="#" aria-label="Instagram">
+                <img class="icon" src="./img/instagram.svg" alt="">
                 <svg class="icon" aria-hidden="true" focusable="false">
                   <use href="#icon-instagram" />
                 </svg>
@@ -52,6 +68,7 @@
             </li>
             <li>
               <a class="work__social-link" href="#" aria-label="Twitter">
+                <img class="icon" src="./img/twitter.svg" alt="">
                 <svg class="icon" aria-hidden="true" focusable="false">
                   <use href="#icon-twitter" />
                 </svg>
@@ -59,13 +76,15 @@
             </li>
           </ul>
         </div>
+        <!-- Телефон стоїть ПРАВОРУЧ від білого блоку, на помаранчевому hero -->
         <p class="work__phone">
           <span class="work__phone-label">Telephone:</span>
           <a href="tel:+380000000000">+380 000 00 00</a>
         </p>
       </div>
 
-        <!-- Основная часть: оранжевая, с паттерн-колонкой на ::before -->
+        <!-- Основна частина секції: помаранчева, патерн-колонка намальована
+           на псевдоелементі .work__body::before (окремий div для фону не потрібен) -->
       <div class="work__body">
         <div class="work__top">
           <div class="work__intro">
@@ -75,6 +94,11 @@
               ever since the
             </p>
           </div>
+          <div class="work__main">
+            <h2 class="work__title">How we work</h2>
+         </div>
+        </div>
+         <!-- Галерея: 4 рівні колонки через flex: 1 на <li> -->
          
          <div class="work__main">
             <h2 class="work__title">How we work</h2>
@@ -88,21 +112,30 @@
             <li><img src="./img/work4.png" class="work__gallery-item" alt="How We Work"></li>
          </ul>
          <div class="work__cta">
+           <button class="btn" type="button">Contact us</button>
          <button class="btn" type="button">Contact us</button>
          </div>
-        </section>
+      </div><!-- /.work__body -->
+    </section>
+     <!-- ========================================================
+             ABOUT US
+             Той самий принцип, що й у hero:
+             .about        — на всю ширину екрана (помаранчевий фон + біла панель)
+             .about__inner — .container, тобто контент рівно 1200px по центру
+             ======================================================== -->
         <section class="about">
-            <div class="about-left">
-             <h2 class="about_name">About us</h2>
-             <p class="about_text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
-             <button class="btn" type="button">Contact us</button>
-            </div>
-            <div class="about-right">
-             <a href="index.html" class="about_foto">
-                <img src="./img/man.png" class="about_foto" alt="About Us">
-             </a>
+            <div class="container about__inner">
+                <div class="about__content">
+                    <h2 class="about__title">About us</h2>
+                    <p class="about__text">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                    <a class="btn" href="#">Contact us</a>
+                </div>
+                <!-- Фото «заїжджає» на білу панель праворуч — тому воно
+                     всередині контейнера, а панель намальована на ::after секції -->
+                <img class="about__photo" src="./img/man.png" alt="Our baker">
             </div>
         </section>
+        
         <section class="services">
             <h2 class="service_name">Services</h2>
             <div class="service_card">
