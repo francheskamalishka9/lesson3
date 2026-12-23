@@ -103,7 +103,7 @@ p{
   top: 26px;
 }
 .hero__title {
-  max-width: 621px;
+  max-width: 616px;
   max-height: 89px;
   margin-top: 194px;
 }
@@ -111,9 +111,11 @@ p{
   max-width: 552px;
   max-height: 78px;
   color: #FFFFFF;
-  margin-top: 24px;
+  margin: 24px 0 24px;
 }
-
+.btn--lg {
+    padding-inline: 53px;
+}
 .button,.btn{
   background-color: #FBDA10;
   color: #333333;
