@@ -25,39 +25,6 @@ html {
   scroll-behavior: smooth;
 }
 
-.hero__inner {
-  position: relative;
-  z-index: 1;
-  padding: 45px var(--gutter) 0;
-}
-.logo{ 
-  max-width: 252px;
-  max-height: 68px;
-  position: absolute;
-  top: 26px;
-}
-.hero__title {
-  max-width: 616px;
-  max-height: 89px;
-  margin-top: 194px;
-}
-.hero__text {
-  max-width: 552px;
-  max-height: 78px;
-  color: #FFFFFF;
-  margin: 24px 0 24px;
-}
-.btn--lg {
-    padding-inline: 53px;
-}
-.button,.btn{
-  background-color: #FBDA10;
-  color: #333333;
-  font-family: 'Poppins', sans-serif;
-  font-weight: 900;
-  font-size: 18px;
-  line-height: 24px;
-  justify-content: center;
 body {
   min-width: 320px;
   font-family: "Poppins", sans-serif;
