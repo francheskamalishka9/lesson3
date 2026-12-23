@@ -1,95 +1,29 @@
 *,
 *::before,
-&::after{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-body{
-background-color: #C98A40;
 
-}
-.logo{
-  max-width: 252px;
-  max-height: 68px;
-  position: absolute;
-  top: 26px;
-    
-}
-.services, footer {
-  background-color: #FFFFFF;
-}
-h1, h2 {
-  font-family: 'Sen', sans-serif;
-  font-weight: 900;
-}
-h1{
-  color: #FFFFFF;
-  font-family: 'Sen', sans-serif;
-  font-weight: 800;
-  font-size: 74px;
-  line-height: 100%;
-    
-}
-h2{
-  font-size: 144px;
-}
-p{
-  font-family: 'Poppins', sans-serif;
-  font-weight: 600; 
-  font-size: 18px;
-  line-height: 26px;
-  color: #333333;
-}
-/* ==========================================================================
-   TOKENS  (значения сняты с макета, кадр 1920px)
-   ========================================================================== */
 :root {
-  --color-orange: #C98A40;
-  --color-white: #FFFFFF;
+  --color-orange: #c98a40;
+  --color-white: #ffffff;
   --color-text: #333333;
-  --color-accent: #FBDA10;
-
-  /* Контентный контейнер: 1220px по центру => боковой отступ 350px на 1920 */
-  --container: 1220px;
-  --gutter: max(24px, calc((100vw - var(--container)) / 2));
-
-  /* Паттерн-панель: 690px (правая у героя, левая у .work) */
-  --pattern-w: 690px;
-
-  /* Белый блок наложения внутри зоны overlap — он УЖЕ колонки: 450px */
-  --strip-w: 450px;
-
-  /* Высота зоны наложения: насколько .work заезжает на .hero */
-  --overlap: 200px;
-
-  --hero-h: 860px;
-
-  /* Паттерн рисуем в натуральную величину и тайлим.
-     cover растягивал SVG 689x840 на всю панель и увеличивал его в разы. */
+  --color-accent: #fbda10;
+  --container: 1200px;
+  --gutter: max(20px, calc((100vw - var(--container)) / 2));
+  --pattern-w: 36%;
+  --strip-w: 23.5%;
+  --overlap: 150px;
+  --hero-h: 640px;
   --pattern-img: url("./img/wite2.png");
   --pattern-size: 689px 840px;
 }
 
-.hero {
-  position: relative;
-  height: var(--hero-h);
-  background: var(--color #C98A40);
-  color: var(--color #FFFFFF); 
+html {
+  scroll-behavior: smooth;
 }
-/* Паттерн-панель справа, ширина 690px */
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: var(--pattern-w);
-  background-color: var(--color-white);
-  background-image: var(--pattern-img);
-  background-size: var(--pattern-size);
-  background-repeat: repeat;
-  z-index: 0;
-}
-
 
 .hero__inner {
   position: relative;
@@ -124,419 +58,13 @@ p{
   font-size: 18px;
   line-height: 24px;
   justify-content: center;
-  text-decoration: none;
-  border-radius: 30px;
-}
-.button:hover,.btn:hover{
-  background-color: #333333;
-  color: #FBDA10;
-}   
-.button{
-  height: 60px;
-  padding: 18px 53px;
-}
-.btn{
-  height: 60px;
-  padding: 18px 38px;
-  margin-bottom: 50px;
-}
-.hero-right{
-  max-width:689px ;
-  position: relative;
-  background-color: #FFFFFF;
-  background-image: url(./img/wite2.png);
-}
-.hero-pink{
-  max-width: 188px ;
-  max-height: 188px ;
-  position: absolute;
-  top: 600px;
-  right: 600px;
-
-  
-}
-.hero-bun{
-  max-width:666px ;
-  max-height: 413px;
-  position: relative;
-  left: 1000px;
-  bottom: 650px;
-}
-.hero-tx{
-  max-width:482px ;
-  max-height:385px ;
-  position: relative;
-  top: -350px;
-  left: 1200px;
-}
-
-h6{
-   color: #FFFFFF;
-   font-family: 'Poppins', sans-serif;
-   font-weight: 700;
-   font-size: 18px;
-   line-height: 26px;
-   text-decoration: none;
-    
-}
-h5{
-    color: #333333;
-    font-family: 'Poppins', sans-serif;
-    font-weight: 500;
-    font-size: 14px;
-    text-decoration: none;
-}
-.social-icon{
-  max-width:24px ;
-  max-height: 24px;
-}
-.work__strip{
-    display: flex;
-    align-items: flex-end;
-    /*прижимаем содержимое к низу полосы*/
-    background: none;
-    .work__strip-pattern{
-     max-width: 30%;
-     background: #FFFFFF;
-    }
-    .work__phone{
-        max-width: 70%;
-        background: #C98A40;
-    }
-}
-.work__strip-pattern{
-    flex: none;
-    /* 450px жёстко, не сжимается */
-    width: var(--strip-w);
-    background: #FFFFFF;
-
-} 
-
-.work__phone{
-    padding: 0 0 38px 24px;
-    /* 24px-отступ от белого блока*/
-
-}  
-.work__strip{
-    height: var(--overlap);
-    /*200px-высота зоны наложения*/
-    margin-top: calc(-1 * var(--overlap));
-    /*единственный минус во всем файле*/
-} 
-.work__strip-pattern{
-    display: flex;
-    align-items: center;
-    /* по центру по вертикали */
-    justify-content: flex-end;
-    /*  к правому краю */
-    padding-right: 46px;
-}
-.work{
-   position: relative;
-   z-index: 1; /* кладём поверх .hero */
-   display: flex;
-    justify-content: space-between;
-    max-width: 1440px ;
-    height: 840px;
-    background:#C98A40;
-    .work-left{
-        max-width: 40%;
-        background:#FFFFFF;
-        background-image:url(./img/wite2.png);
-    }
-    .work-rigt{
-        max-width: 60%;
-        background: #C98A40;
-    }
-}
-
-.work-left{
-    max-width:689px ;
-
-}
-.work-rigt{
-    max-width: 1214px;
-
-}
-.work-name{
-    color: #FFFFFF;
-    max-width: 630px;
-    max-height:276px ;
-}
-.work_text{
-    color: #333333;
-    max-width: 277px;
-    max-height: 156px ;
-    margin-top: 14px;
-    margin-right: 30px;
-}
-.work-bth{
-    position: absolute;
-    bottom: 50px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-.work_foto{
-    max-width: calc(100% - 100px);
-    display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 20px;
-    position:absolute;
-    top: 376px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-.work_foto > a{
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 20px;
-    width: 100%;
-}
-.work_foto-img{
-    width: 270px ;
-    height: 304px;
-    border-radius: 10px;
-}
-.about{
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    max-width: 1440px ;
-    height: 100%;
-    background: #C98A40;
-    .about-left{
-        max-width: 60%;
-        height: 100%;
-        background: #C98A40;
-    }
-    .about-right{
-        max-width: 40%;
-        height: 100%;
-        background: #FFFFFF;
-    }
-}
-.about_left{
-    max-width: 508px;
-    width: 100%;
-    height: 100%;
-    margin-top: 50px;
-    background-color: #C98A40;
-    padding: 50px;
-
-}
-.about_right{
-    max-width: 689px;
-    width: 100%;
-    height: 100%;
-    position: relative;
-    background-color: #FFFFFF;
-    padding: 50px 0;
-    .about_foto{
-        width: auto;
-        height: 740px;
-        object-fit: cover;
-        position: absolute;
-        top: 50px;
-        left: 0;
-        transform: translateX(+50%);
-    }
-}
-.about_foto{
-    max-width: 642px;
-    max-height: 740px;
-    border-radius: 10px;
-    
-}
-.about_name{
-    color: #FFFFFF;
-    max-width: 508px;
-    max-height: 276px;
-    margin-bottom: 50px;
-}
-.about_text{
-    color:#FFFFFF;
-    max-width: 508px;
-    max-height: 312px;
-    margin-bottom: 50px;
-
-}
-.service_name{
-    color:#C98A40 ;
-    margin: 58px auto;
-    max-width: 710px ;
-}
-
-.service_card{
-    display: flex;
-    width:content;
-    justify-content: center;
-    gap: 22px;
-    margin-top: 50px;
-    margin-bottom: 50px;
-}
-.service_card-item{
-    background-color: #FFFFFF;
-    background-image: url("./img/service1.png") no-repeat, url("./img/service2.png") no-repeat, url("./img/service3.png") no-repeat;
-    width: 385px;
-    height: 504px;
-    border-radius: 30px;
-    border: 1px solid #FFD8AB;
-}
-.service_card-img{
-    width: 385px;
-    height: 290px;
-    border-radius: 30px 30px 0px 0px;
-}
-.service_card-item-banner{
-    font-family:'Poppins', sans-serif;
-    font-weight:900px;
-    font-size:16px;
-    line-height: 24px;
-    padding: 0 30px 0 30px;
-}
-.service_card-item-text{
-    font-family: 'Poppins', sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 20px;  
-    padding: 30px 14px 30px 26px; 
-
-
-}
-.service-btn{
-    display: flex;
-    justify-content: center;
-    margin-bottom: 50px;
-}
-.service-btn .btn{
-    margin-bottom: 50px;
-}
-.testymonials{
-    background-image: url(./img/brun.png);
-    align-items: center;
-}
-.testymonials_name{
-    color: #FFFFFF;
-    margin: 86px auto ;
-    max-width: 1141px;
-}
-.testymonials_card{
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 50px;
-    width: 1074px;
-    max-width: calc(100% - 100px);
-    margin: 0 auto 50px;
-}
-.testymonials_card-item{
-    background-color: #FFFFFF;
-    width: 512px;
-    height: 192px;
-    border-radius: 30px;
-    padding: 20px 50px;
-    gap: 10px;
-}
-.testymonials{
-    text-align: center;
-}
-.testymonials > .btn{
-    display: inline-block;
-}
-footer{
-    max-width:1440px;
-    max-height:554px;
-    background: #FFFFFF;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-.footer_name{
-    color: #C98A40;
-    margin: 50px auto ;
-    max-width:880px ;
-}
-.footer_contakt{
-    max-width: 787px ;
-    max-height: 266px ;
-    display:flex ;
-    flex-direction: row;
-    gap: 100px;
-    margin-bottom: 50px;
-}
-.contakt_form{
-  max-width: 374px;
-  max-height: 266px;
-  display: flex;
-  flex-direction: column;
-  justify-content: left;
-  gap: 14px;
-  margin-bottom: 50px;
-}
-.contakt_form-name, .contakt_form-email, .contakt_form-message{
-  max-width: 374px;
-  max-height: 56px;
-  color: #333333;
-  font-family:'Poppins',sans-serif ;
-  font-size: 500;
-  size: 14px;
-  background-color:#FFD39F;
-  justify-content: left;
-  border:none;
-  border-radius: 61px;
-  padding-top: 18px;
-  padding-bottom: 18px;
-}
-.contakt_form-button{
-  max-width: 168px;
-  max-height: 56px;
-  color: #584125;
-  font-family:'Poppins',sans-serif ;
-  font-size: 700;
-  size: 14px;
-  line-height: 20px;
-  background: #FFFFFF;
-  border-color:#C98A40;
-  border-style: 3px;
-  border-radius: 61px;
-  padding: 18px 31px;
-}
-.contakt_us{
-    max-width: 313px ;
-    max-height: 130px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;  
-}
-.footer_icon{
-    max-width: 24px;
-    max-height: 24px;
-}
-.footer_contakt-icon{
-    max-width: 313px;
-    max-height: 24px;
-    display: flex;
-    flex-direction: row;
-    font-family:'Poppins',sans-serif ;
-    font-size: 500;
-    size: 14px;
-    text-decoration: none;
-    gap: 20px;
-
-
-
-}
-
-/* ==========================================================================
-   RESET
-   ========================================================================== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  border: 0;
+body {
+  min-width: 320px;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-orange);
 }
 
 ul {
@@ -551,14 +79,18 @@ a {
 img,
 svg {
   display: block;
+  max-width: 100%;
 }
 
-body {
-  font-family: "Poppins", sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  color: var(--color-text);
-  background: var(--color-orange);
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
 }
 
 h1,
@@ -569,75 +101,162 @@ h2 {
 }
 
 h1 {
-  font-size: 74px;
+  font-size: clamp(34px, 3.75vw, 74px);
   line-height: 1.1;
   letter-spacing: 0.01em;
+  color: var(--color-white);
 }
 
 h2 {
-  font-size: 144px;
+  font-size: clamp(56px, 7.5vw, 144px);
   line-height: 1;
 }
 
-.sprite {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+h4 {
+  font-size: 16px;
+  line-height: 24px;
+  color: #584125;
 }
 
-.icon {
-  width: 24px;
-  height: 24px;
+h5 {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+p {
+  font-size: 18px;
+  line-height: 26px;
+}
+
+.container {
+  width: min(100% - 40px, var(--container));
+  margin-inline: auto;
 }
 
 .btn {
-  font: inherit;
+  display: inline-block;
+  min-height: 60px;
+  padding: 18px 38px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-text);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 900;
+  line-height: 24px;
+  text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  padding: 15px 44px;
-  color: var(--color-text);
-  background: var(--color-accent);
-  border-radius: 999px;
-  cursor: pointer;
-  transition: 0.3s;
+  transition: background-color 0.3s, color 0.3s;
 }
 
-/* ==========================================================================
-   WORK — "How we work"
-   --------------------------------------------------------------------------
-   Без гридов. Два блока:
-     .work__strip — полоса наложения, уезжает наверх через margin-top.
-                    Фона нет => справа просвечивает герой.
-     .work__body  — оранжевая часть, паттерн-колонка на ::before.
-   ========================================================================== */
+.btn--lg {
+  padding-inline: 53px;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--color-text);
+  color: var(--color-accent);
+}
+
+.hero {
+  position: relative;
+  min-height: var(--hero-h);
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 0;
+  width: var(--pattern-w);
+  background-color: var(--color-white);
+  background-image: var(--pattern-img);
+  background-size: var(--pattern-size);
+  background-repeat: repeat;
+}
+
+.hero__decor {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__decor-text {
+  position: absolute;
+  top: 12px;
+  left: 56%;
+  width: min(482px, 26vw);
+}
+
+.hero__decor-bun {
+  position: absolute;
+  top: 100px;
+  right: 14%;
+  width: min(666px, 36vw);
+}
+
+.hero__decor-badge {
+  position: absolute;
+  bottom: 46px;
+  left: calc(100% - var(--pattern-w));
+  width: min(188px, 9.8vw);
+  transform: translateX(-50%);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 45px;
+  padding-bottom: calc(var(--overlap) + 30px);
+}
+
+.hero__logo {
+  display: inline-block;
+}
+
+.hero__logo img {
+  width: 252px;
+}
+
+.hero__title {
+  max-width: 621px;
+  margin-top: 120px;
+}
+
+.hero__text {
+  max-width: 552px;
+  margin: 24px 0 36px;
+  color: var(--color-white);
+  font-weight: 600;
+}
+
 .work {
   position: relative;
-  z-index: 1; /* кладём поверх .hero */
+  z-index: 1;
 }
 
-/* --- полоса наложения --- */
 .work__strip {
   display: flex;
   align-items: flex-end;
-
   height: var(--overlap);
-  margin-top: calc(-1 * var(--overlap)); /* единственный минус во всём файле */
+  margin-top: calc(-1 * var(--overlap));
+  background: none;
 }
 
-/* Белый блок наложения — он УЖЕ паттерн-колонки ниже: 450 против 690 */
 .work__strip-pattern {
   flex: none;
-  width: var(--strip-w);
-  height: 100%;
-
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-right: 46px;
-
+  width: var(--strip-w);
+  height: 100%;
+  padding-right: 40px;
   background-color: var(--color-white);
   background-image: var(--pattern-img);
   background-position: left top;
@@ -648,8 +267,12 @@ h2 {
 .work__social {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  color: var(--color-orange);
+  gap: 12px;
+}
+
+.work__social-link {
+  display: block;
+  transition: opacity 0.2s;
 }
 
 .work__social-link:hover,
@@ -657,40 +280,42 @@ h2 {
   opacity: 0.7;
 }
 
+.icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
 .work__phone {
   padding: 0 0 38px 24px;
-  font-size: 15px;
-  letter-spacing: 0.1em;
   color: var(--color-white);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
 }
 
 .work__phone-label {
-  font-weight: 700;
   margin-right: 18px;
+  font-weight: 700;
 }
 
-/* --- основная часть --- */
 .work__body {
   position: relative;
   background: var(--color-orange);
 }
 
-/* Паттерн-колонка 690px на всю высоту блока */
 .work__body::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--pattern-w);
-
   background-color: var(--color-white);
   background-image: var(--pattern-img);
-  /* сдвиг на высоту наложения — чтобы узор продолжил блок выше без шва */
   background-position: left calc(-1 * var(--overlap));
   background-size: var(--pattern-size);
   background-repeat: repeat;
 }
 
-/* весь контент — над паттерном */
 .work__body > * {
   position: relative;
 }
@@ -706,7 +331,9 @@ h2 {
 
 .work__intro p {
   max-width: 250px;
-  margin: 28px 55px 0 auto;
+  margin: 28px 30px 0 auto;
+  color: var(--color-text);
+  font-size: 18px;
   font-weight: 500;
 }
 
@@ -715,27 +342,24 @@ h2 {
   min-width: 0;
   padding: 40px var(--gutter) 60px 0;
   color: var(--color-white);
-  text-align: right; /* в макете заголовок прижат к правому краю контейнера */
+  text-align: right;
 }
 
-/* Галерея заезжает на паттерн-колонку, поэтому она на всю ширину секции */
 .work__gallery {
   display: flex;
   gap: 16px;
   padding: 0 var(--gutter);
 }
 
-.work__gallery-item {
+.work__gallery li {
   flex: 1;
-  aspect-ratio: 275 / 305;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #e9ddcd; /* плейсхолдер — замени на <img> */
+  min-width: 0;
 }
 
-.work__gallery-item img {
+.work__gallery-item {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 275 / 305;
+  border-radius: 10px;
   object-fit: cover;
 }
 
@@ -744,9 +368,247 @@ h2 {
   text-align: center;
 }
 
-/* ==========================================================================
-   ADAPTIVE
-   ========================================================================== */
+.about {
+  position: relative;
+  padding: 48px 0 60px;
+  background: var(--color-orange);
+}
+
+.about::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 0;
+  width: var(--pattern-w);
+  background: var(--color-white);
+}
+
+.about__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.about__content {
+  max-width: 508px;
+  color: var(--color-white);
+}
+
+.about__title {
+  margin-bottom: 30px;
+}
+
+.about__text {
+  margin-bottom: 40px;
+  font-weight: 500;
+  color: var(--color-white);
+}
+
+.about__photo {
+  flex: none;
+  width: min(642px, 33.4vw);
+  aspect-ratio: 642 / 740;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.services,
+footer {
+  background: var(--color-white);
+}
+
+.service_name {
+  max-width: 710px;
+  margin: 58px auto;
+  color: var(--color-orange);
+  text-align: center;
+}
+
+.service_card {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  width: min(100% - 40px, 1200px);
+  margin: 50px auto;
+}
+
+.service_card-item {
+  overflow: hidden;
+  width: 385px;
+  border: 1px solid #ffd8ab;
+  border-radius: 30px;
+  background: var(--color-white);
+}
+
+.service_card-img {
+  width: 385px;
+  height: 290px;
+  border-radius: 30px 30px 0 0;
+  object-fit: cover;
+}
+
+.service_card-item-banner {
+  padding: 16px 30px 0;
+  color: #584125;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 24px;
+}
+
+.service_card-item-text {
+  padding: 20px 26px 30px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.service-btn {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 50px;
+}
+
+.testymonials {
+  align-items: center;
+  padding-bottom: 50px;
+  background-image: url("./img/brun.png");
+  background-size: cover;
+  text-align: center;
+}
+
+.testymonials_name {
+  max-width: 1141px;
+  margin: 86px auto;
+  color: var(--color-white);
+}
+
+.testymonials_card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 512px));
+  justify-content: center;
+  gap: 50px;
+  width: min(100% - 40px, 1074px);
+  margin: 0 auto 50px;
+  text-align: left;
+}
+
+.testymonials_card-item {
+  min-height: 192px;
+  padding: 20px 50px;
+  border-radius: 30px;
+  background: var(--color-white);
+}
+
+.testymonials_card-item h4 {
+  padding: 20px 0 0;
+}
+
+.testymonials_card-item p {
+  margin: 12px 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.testymonials_card-item > a {
+  display: inline-block;
+  margin-right: 2px;
+}
+
+.testymonials_card-item > a img {
+  width: 18px;
+  height: 18px;
+}
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 554px;
+  background: var(--color-white);
+}
+
+.footer_name {
+  max-width: 880px;
+  margin: 50px auto;
+  color: var(--color-orange);
+  text-align: center;
+}
+
+.footer_contakt {
+  display: flex;
+  gap: 100px;
+  margin-bottom: 50px;
+}
+
+.contakt_form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 374px;
+  margin-bottom: 50px;
+}
+
+.contakt_form-name,
+.contakt_form-email,
+.contakt_form-message {
+  width: 100%;
+  border: 0;
+  border-radius: 61px;
+  background: #ffd39f;
+  color: var(--color-text);
+  font-size: 14px;
+  padding: 18px 24px;
+  outline: none;
+}
+
+.contakt_form-name:focus,
+.contakt_form-email:focus,
+.contakt_form-message:focus {
+  box-shadow: 0 0 0 3px rgba(201, 138, 64, 0.35);
+}
+
+.contakt_form-message {
+  min-height: 56px;
+  resize: vertical;
+  border-radius: 20px;
+}
+
+.contakt_form-button {
+  width: 168px;
+  min-height: 56px;
+  border: 3px solid var(--color-orange);
+  border-radius: 61px;
+  background: var(--color-white);
+  color: #584125;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.contakt_us {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 313px;
+}
+
+.footer_icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.footer_contakt-icon {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 @media (max-width: 1280px) {
   :root {
     --pattern-w: 46vw;
@@ -777,29 +639,37 @@ h2 {
     font-size: 56px;
   }
 
+  .container {
+    width: min(100% - 40px, var(--container));
+  }
+
   .hero {
     min-height: 100svh;
   }
 
-  .hero::after {
+  .hero::after,
+  .hero__decor {
     display: none;
+  }
+
+  .hero__inner {
+    padding-top: 40px;
+    padding-bottom: 80px;
+  }
+
+  .hero__title {
+    margin-top: 80px;
   }
 
   .hero__text {
     max-width: none;
   }
 
-  .hero__logo {
-    margin-bottom: 80px;
-  }
-
-  /* наложения нет — полоса становится обычным рядом */
   .work__strip {
-    flex-direction: column;
+    align-items: center;
     height: auto;
     margin-top: 0;
     padding: 24px var(--gutter) 0;
-    background: var(--color-orange);
   }
 
   .work__strip-pattern {
@@ -811,15 +681,12 @@ h2 {
 
   .work__social {
     flex-direction: row;
-    /* на мобилке полоса оранжевая, а не белая — иначе иконки сливаются */
-    color: var(--color-white);
   }
 
   .work__phone {
-    padding: 14px 0 0;
+    padding: 0 0 0 24px;
   }
 
-  /* паттерн уходит в полупрозрачный фон всей секции */
   .work__body {
     padding: 24px var(--gutter) 40px;
   }
@@ -853,13 +720,118 @@ h2 {
     padding: 0;
   }
 
-  .work__gallery-item {
+  .work__gallery li {
     flex: 1 1 calc(50% - 8px);
   }
 
   .work__cta {
     padding: 32px 0 0;
   }
+
+  .about::after {
+    width: 100%;
+    opacity: 0.15;
+  }
+
+  .about__inner {
+    align-items: center;
+  }
+
+  .about__photo {
+    width: 50%;
+  }
+
+  .service_card {
+    flex-wrap: wrap;
+  }
+
+  .service_card-item {
+    width: min(385px, calc(50% - 11px));
+  }
+
+  .testymonials_card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer_contakt {
+    gap: 40px;
+  }
 }
 
+@media (max-width: 600px) {
+  h2 {
+    font-size: 48px;
+  }
 
+  .hero__decor {
+    display: block;
+  }
+
+  .hero__decor-bun {
+    top: auto;
+    right: -80px;
+    bottom: 70px;
+    width: 300px;
+  }
+
+  .hero__decor-text,
+  .hero__decor-badge {
+    display: none;
+  }
+
+  .work__strip {
+    align-items: flex-start;
+  }
+
+  .work__phone {
+    padding-left: 16px;
+  }
+
+  .work__gallery {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .about__inner {
+    display: block;
+  }
+
+  .about__content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .about__photo {
+    width: 100%;
+    margin-top: 40px;
+  }
+
+  .service_card {
+    display: grid;
+  }
+
+  .service_card-item {
+    width: 100%;
+  }
+
+  .testymonials_card {
+    grid-template-columns: 1fr;
+  }
+
+  .testymonials_card-item {
+    padding-inline: 24px;
+  }
+
+  .footer_contakt {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contakt_form {
+    width: min(374px, calc(100vw - 40px));
+  }
+
+  .contakt_us {
+    width: min(313px, calc(100vw - 40px));
+  }
+}
