@@ -16,7 +16,7 @@
   --pattern-w: 36%;
   --strip-w: 23.5%;
   --overlap: 150px;
-  --hero-h: 640px;
+  --hero-h: 840px;
   --pattern-img: url("./img/wite2.png");
   --pattern-size: 689px 840px;
 }
@@ -63,7 +63,7 @@ button {
 h1,
 h2 {
   font-family: "Sen", sans-serif;
-  font-weight: 900;
+  font-weight: 800;
   text-transform: uppercase;
 }
 
@@ -108,7 +108,7 @@ p {
   border-radius: 999px;
   background: var(--color-accent);
   color: var(--color-text);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 900;
   line-height: 24px;
   text-align: center;
@@ -156,21 +156,21 @@ p {
 
 .hero__decor-text {
   position: absolute;
-  top: 12px;
-  left: 56%;
+  top: 50px;
+  left: 57%;
   width: min(482px, 26vw);
 }
 
 .hero__decor-bun {
   position: absolute;
-  top: 100px;
-  right: 14%;
+  top: 140px;
+  right: 16%;
   width: min(666px, 36vw);
 }
 
 .hero__decor-badge {
   position: absolute;
-  bottom: 46px;
+  bottom: 30px;
   left: calc(100% - var(--pattern-w));
   width: min(188px, 9.8vw);
   transform: translateX(-50%);
@@ -185,6 +185,7 @@ p {
 
 .hero__logo {
   display: inline-block;
+  padding-top:26px;
 }
 
 .hero__logo img {
@@ -192,13 +193,13 @@ p {
 }
 
 .hero__title {
-  max-width: 621px;
-  margin-top: 120px;
+  max-width: 616px;
+  margin-top: 194px;
 }
 
 .hero__text {
   max-width: 552px;
-  margin: 24px 0 36px;
+  margin: 24px 0 24px;
   color: var(--color-white);
   font-weight: 600;
 }
@@ -234,7 +235,7 @@ p {
 .work__social {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .work__social-link {
@@ -254,15 +255,15 @@ p {
 }
 
 .work__phone {
-  padding: 0 0 38px 24px;
+  padding: 0 0 25px 24px;
   color: var(--color-white);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 500;
   letter-spacing: 0.1em;
 }
 
 .work__phone-label {
-  margin-right: 18px;
+  margin-right: 20px;
   font-weight: 700;
 }
 
@@ -297,24 +298,24 @@ p {
 }
 
 .work__intro p {
-  max-width: 250px;
+  max-width: 277px;
   margin: 28px 30px 0 auto;
   color: var(--color-text);
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .work__main {
   flex: 1;
   min-width: 0;
-  padding: 40px var(--gutter) 60px 0;
+  padding: 50px var(--gutter) 50px 0;
   color: var(--color-white);
   text-align: right;
 }
 
 .work__gallery {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   padding: 0 var(--gutter);
 }
 
@@ -331,13 +332,13 @@ p {
 }
 
 .work__cta {
-  padding: 46px var(--gutter) 90px;
+  padding: 50px var(--gutter) 50px;
   text-align: center;
 }
 
 .about {
   position: relative;
-  padding: 48px 0 60px;
+  padding: 50px 0 50px;
   background: var(--color-orange);
 }
 
@@ -356,7 +357,7 @@ p {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 40px;
+  gap: 50px;
 }
 
 .about__content {
@@ -365,12 +366,12 @@ p {
 }
 
 .about__title {
-  margin-bottom: 30px;
+  margin-bottom: 50px;
 }
 
 .about__text {
-  margin-bottom: 40px;
-  font-weight: 500;
+  margin-bottom: 42px;
+  font-weight: 600;
   color: var(--color-white);
 }
 
@@ -419,7 +420,7 @@ footer {
 }
 
 .service_card-item-banner {
-  padding: 16px 30px 0;
+  padding: 30px 30px 0;
   color: #584125;
   font-size: 16px;
   font-weight: 900;
@@ -427,7 +428,7 @@ footer {
 }
 
 .service_card-item-text {
-  padding: 20px 26px 30px;
+  padding: 14px 26px 30px;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -464,7 +465,6 @@ footer {
 }
 
 .testymonials_card-item {
-  min-height: 192px;
   padding: 20px 50px;
   border-radius: 30px;
   background: var(--color-white);
@@ -475,7 +475,7 @@ footer {
 }
 
 .testymonials_card-item p {
-  margin: 12px 0;
+  margin: 10px 0;
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -541,7 +541,7 @@ footer {
 
 .contakt_form-message {
   min-height: 56px;
-  resize: vertical;
+  resize: none;
   border-radius: 20px;
 }
 
