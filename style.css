@@ -805,7 +805,7 @@ footer {
   }
  }
  /* min-390px; 600px mobile, (600+ tablet 1200px), (1200+ desktop) */
- @media screen and (min-width: 390px) and (max-width: 560px) {
+ @media(min-width: 390px) and (max-width: 560px) {
   h1 {
     font-size: 54px;
     width: 342px;
