@@ -529,7 +529,7 @@ footer {
   background: #ffd39f;
   color: var(--color-text);
   font-size: 14px;
-  padding: 18px 24px;
+  padding: 18px;
   outline: none;
 }
 
@@ -540,14 +540,13 @@ footer {
 }
 
 .contakt_form-message {
-  min-height: 56px;
+  height: 56px;
   resize: none;
   border-radius: 61px;
 }
-
 .contakt_form-button {
   width: 168px;
-  min-height: 56px;
+  height: 56px;
   border: 3px solid var(--color-orange);
   border-radius: 61px;
   background: var(--color-white);
