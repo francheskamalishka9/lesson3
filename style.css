@@ -776,6 +776,7 @@ footer {
     height: 60px;
     text-align: center;
     font: inherit;
+    font-weight: 900;
 
   }
   button,
@@ -791,7 +792,9 @@ textarea {
   .work__phone {
     padding-left: 16px;
   }
-
+.work__body {
+    background: var(--color-orange);
+  }
   .work__gallery {
     display: grid;
     grid-template-columns: 1fr;
@@ -813,10 +816,12 @@ textarea {
   .about__photo {
     width: 100%;
     margin-top: 40px;
+    aspect-ratio: 342 / 394;
   }
 
   .service_card {
     display: grid;
+    max-width: 342px;
   }
 
   .service_card-item {
@@ -825,10 +830,13 @@ textarea {
 
   .testymonials_card {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .testymonials_card-item {
     padding-inline: 24px;
+    max-width: 342px;
+    aspect-ratio: 342 / 242;
   }
 
   .footer_contakt {
@@ -838,6 +846,7 @@ textarea {
 
   .contakt_form {
     width: min(374px, calc(100vw - 40px));
+    margin-bottom: none;
   }
 
   .contakt_us {
