@@ -767,7 +767,13 @@ footer {
   .btn{
     width: 195px;
     height: 60px;
+    text-align: center;
   }
+  button,
+input,
+textarea {
+  font: inherit;
+}
 
  .work__strip {
     align-items: flex-start;
