@@ -727,7 +727,7 @@ footer {
   }
 }
 
-@media (max-width: 600px) {
+@media (min-width: 360px) and (max-width: 600px) {
   h1 {
     font-size: 54px;
     width: 342px;
@@ -760,10 +760,13 @@ footer {
     bottom: 70px;
     width: 300px;
   }
-
- .hero__decor-text,
- .hero__decor-badge {
-    display: none;
+  .btn--lg{
+    width: 194px;
+    height: 60px;
+  }
+  .btn{
+    width: 195px;
+    height: 60px;
   }
 
  .work__strip {
