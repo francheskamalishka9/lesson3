@@ -685,12 +685,9 @@ footer {
   }
 
   .work__gallery {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 0;
-  }
-
-  .work__gallery li {
-    flex: 1 1 calc(50% - 8px);
   }
 
   .work__cta {
@@ -724,6 +721,21 @@ footer {
 
   .footer_contakt {
     gap: 40px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .work__top {
+    display: flex;
+  }
+
+  .work__intro {
+    width: var(--pattern-w);
+  }
+
+  .work__main {
+    margin-bottom: 0;
+    text-align: right;
   }
 }
 
