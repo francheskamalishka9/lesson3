@@ -730,9 +730,10 @@ footer {
 @media (min-width: 360px) and (max-width: 600px) {
   :root {
     --container:342px;
-    --pattern-w: 100%;
-    --strip-w: 100%;
     --hero-h: auto;
+  }
+  .about {
+    background: #c98a40;
   }
   h1 {
     font-size: 54px;
@@ -765,7 +766,7 @@ footer {
   }
  .hero__decor-bun {
     top: auto;
-    right: 0;
+    right: 80px;
     bottom: 70px;
     max-width: 300px;
   }
@@ -806,9 +807,14 @@ textarea {
   }
   .work__intro{
     order:2;
+    width: calc(100% + var(--gutter) + var(--gutter));
+    margin-left: calc(0px - var(--gutter));
+    padding-inline: var(--gutter);
+    background: #ffffff;
+    background-image:url("./img/wite2.png") ;
   }
 .work__body {
-    background: var(--color-orange);
+    background: #c98a40;
   }
   .work__gallery {
     display: grid;
