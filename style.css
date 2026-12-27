@@ -801,9 +801,11 @@ textarea {
     display: flex;
     flex-direction: column;
   }
+  .work__main{
+    order:1;
+  }
   .work__intro{
-    background: #ffffff;
-    background-image: url("./img/wite2.png");
+    order:2;
   }
 .work__body {
     background: var(--color-orange);
