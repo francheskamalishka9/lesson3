@@ -594,18 +594,19 @@ footer {
   }
 }
 
-@media (max-width: 900px) {
+@media (min-width: 601px) and (max-width: 900px) {
   :root {
     --overlap: 0px;
-    --hero-h: auto;
+    --hero-h: 270px;
+    --pattern-w: 36%;
   }
 
   h1 {
-    font-size: 34px;
+    font-size: 62px;
   }
 
   h2 {
-    font-size: 56px;
+    font-size: 76px;
   }
 
   .container {
@@ -615,7 +616,10 @@ footer {
   .hero {
     min-height: 100svh;
   }
-
+  .hero__logo{
+    max-width: 220px;
+    height: 50px;
+  }
   .hero::after,
   .hero__decor {
     display: none;
@@ -624,16 +628,30 @@ footer {
   .hero__inner {
     padding-top: 40px;
     padding-bottom: 80px;
+    max-width: 382px;
   }
 
   .hero__title {
+    max-width: 382px;
     margin-top: 80px;
   }
 
   .hero__text {
     max-width: none;
   }
+.work__top {
+    display: flex;
+  }
 
+  .work__intro {
+    width: var(--pattern-w);
+  }
+
+  .work__main {
+    margin-bottom: 0;
+    text-align: right;
+  }
+}
   .work__strip {
     align-items: center;
     height: auto;
@@ -674,7 +692,7 @@ footer {
   }
 
   .work__intro p {
-    max-width: none;
+    max-width: 210px;
     margin: 0 0 24px;
   }
 
@@ -722,22 +740,7 @@ footer {
   .footer_contakt {
     gap: 40px;
   }
-}
 
-@media (min-width: 601px) and (max-width: 900px) {
-  .work__top {
-    display: flex;
-  }
-
-  .work__intro {
-    width: var(--pattern-w);
-  }
-
-  .work__main {
-    margin-bottom: 0;
-    text-align: right;
-  }
-}
 
 @media (min-width: 360px) and (max-width: 600px) {
   :root {
