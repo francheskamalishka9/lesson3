@@ -760,12 +760,17 @@ footer {
     background-color: var(--color-white);
     background-image: var(--pattern-img);
   }
-
+ .hero__decor-text {
+    top: 650px;
+  }
  .hero__decor-bun {
     top: auto;
-    right: -80px;
+    right: 0;
     bottom: 70px;
     max-width: 300px;
+  }
+  .hero__decor-badge {
+    left:200px;
   }
   .btn--lg{
     width: 194px;
@@ -791,6 +796,14 @@ textarea {
 
   .work__phone {
     padding-left: 16px;
+  }
+  .work__top {
+    display: flex;
+    flex-direction: column;
+  }
+  .work__intro{
+    background: #ffffff;
+    background-image: url("./img/wite2.png");
   }
 .work__body {
     background: var(--color-orange);
@@ -846,7 +859,7 @@ textarea {
 
   .contakt_form {
     width: min(374px, calc(100vw - 40px));
-    margin-bottom: none;
+    margin-bottom: 0;
   }
 
   .contakt_us {
