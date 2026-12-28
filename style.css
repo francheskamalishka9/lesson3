@@ -651,7 +651,7 @@ footer {
     margin-bottom: 0;
     text-align: right;
   }
-}
+
   .work__strip {
     align-items: center;
     height: auto;
@@ -684,7 +684,7 @@ footer {
   }
 
   .work__top {
-    display: block;
+    display: flex;
   }
 
   .work__intro {

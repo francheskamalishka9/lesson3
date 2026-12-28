@@ -9,6 +9,7 @@
  <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link rel="stylesheet" href="./fonts.css">
 <link rel="stylesheet" href="./style.css">
 <title>Peachy Pup Bakery</title>
@@ -90,7 +91,8 @@
          </div>
         </div>
          <!-- Галерея: 4 рівні колонки через flex: 1 на <li> -->
-         <ul class="work__gallery">
+         <ul class="work__gallery" data-aos="zoom-in" data-aos-delay="200"
+     data-aos-offset="100" data-aos-duration="2000">
             <li><img src="./img/work1.png" class="work__gallery-item" alt="How We Work"></li>
             <li><img src="./img/work2.png" class="work__gallery-item" alt="How We Work"></li>
             <li><img src="./img/work3.png" class="work__gallery-item" alt="How We Work"></li>
@@ -216,5 +218,9 @@
         </div>
       </div>
 </footer>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
 </body>
 </html>
